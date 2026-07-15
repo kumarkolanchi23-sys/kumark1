@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alex Rivera — Product Designer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F5F4F0;
+    --ink:#1C2321;
+    --ink-soft:#5B615E;
+    --slate:#3D5A6C;
+    --mustard:#C9A227;
+    --line: rgba(28,35,33,0.12);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', -apple-system, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;text-decoration:none;}
+
+  .wrap{
+    max-width:1040px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* NAV */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(245,244,240,0.85);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:68px;
+  }
+  .mark{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:-0.01em;
+  }
+  .navlinks{
+    display:flex;
+    gap:36px;
+    font-size:14px;
+    font-weight:500;
+  }
+  .navlinks a{
+    position:relative;
+    color:var(--ink-soft);
+    transition:color 0.2s ease;
+  }
+  .navlinks a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-4px;
+    width:0%;
+    height:1px;
+    background:var(--slate);
+    transition:width 0.25s ease;
+  }
+  .navlinks a:hover{color:var(--ink);}
+  .navlinks a:hover::after{width:100%;}
+
+  /* HERO */
+  .hero{
+    padding:120px 0 96px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--slate);
+    margin-bottom:24px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--mustard);
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    font-size:clamp(38px, 6vw, 64px);
+    line-height:1.08;
+    letter-spacing:-0.02em;
+    max-width:850px;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--slate);
+  }
+  .hero-sub{
+    margin-top:28px;
+    font-size:18px;
+    color:var(--ink-soft);
+    max-width:520px;
+  }
+  .hero-cta{
+    margin-top:40px;
+    display:flex;
+    gap:16px;
+    align-items:center;
+  }
+  .btn{
+    font-family:'Inter';
+    font-weight:600;
+    font-size:14px;
+    padding:13px 24px;
+    background:var(--ink);
+    color:var(--paper);
+    border-radius:2px;
+    transition:transform 0.2s ease, background 0.2s ease;
+    display:inline-block;
+  }
+  .btn:hover{background:var(--slate); transform:translateY(-2px);}
+  .btn-ghost{
+    font-size:14px;
+    font-weight:500;
+    color:var(--ink-soft);
+    border-bottom:1px solid var(--line);
+    padding-bottom:2px;
+    transition:color 0.2s, border-color 0.2s;
+  }
+  .btn-ghost:hover{color:var(--ink); border-color:var(--ink);}
+
+  /* SECTION HEADS */
+  .section-head{
+    padding:64px 0 8px;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+  }
+  .section-title{
+    font-family:'Fraunces', serif;
+    font-size:28px;
+    font-weight:450;
+  }
+  .section-count{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+
+  /* WORK LIST */
+  .worklist{
+    border-top:1px solid var(--line);
+    margin-top:16px;
+  }
+  .work-row{
+    position:relative;
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    gap:24px;
+    align-items:baseline;
+    padding:28px 0;
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+    transition:padding-left 0.25s ease;
+  }
+  .work-row:hover{padding-left:12px;}
+  .work-title{
+    font-family:'Fraunces', serif;
+    font-size:23px;
+    font-weight:450;
+  }
+  .work-desc{
+    font-size:14px;
+    color:var(--ink-soft);
+    margin-top:4px;
+    font-weight:400;
+  }
+  .work-meta{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    text-align:right;
+    white-space:nowrap;
+  }
+  .work-year{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--slate);
+  }
+
+  .preview{
+    position:fixed;
+    top:0; left:0;
+    width:280px;
+    height:200px;
+    pointer-events:none;
+    border-radius:3px;
+    overflow:hidden;
+    opacity:0;
+    transition:opacity 0.2s ease;
+    z-index:60;
+    box-shadow:0 20px 40px rgba(0,0,0,0.18);
+  }
+  .preview img{width:100%;height:100%;object-fit:cover;}
+  .preview.active{opacity:1;}
+
+  /* ABOUT */
+  .about{
+    padding:64px 0 96px;
+    border-bottom:1px solid var(--line);
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:64px;
+  }
+  .about p{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:480px;
+  }
+  .about p + p{margin-top:16px;}
+  .skills-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--slate);
+    margin-bottom:16px;
+  }
+  .skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .skill{
+    font-size:13px;
+    font-weight:500;
+    padding:6px 12px;
+    border:1px solid var(--line);
+    border-radius:20px;
+    color:var(--ink-soft);
+  }
+
+  /* CONTACT */
+  .contact{
+    padding:96px 0 120px;
+    text-align:center;
+  }
+  .contact h2{
+    font-family:'Fraunces', serif;
+    font-weight:450;
+    font-size:clamp(30px,4.5vw,46px);
+    max-width:640px;
+    margin:0 auto 32px;
+    letter-spacing:-0.01em;
+  }
+  .contact .btn{padding:15px 32px; font-size:15px;}
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 0;
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    color:var(--ink-soft);
+  }
+  footer a{border-bottom:1px solid transparent; transition:border-color 0.2s;}
+  footer a:hover{border-color:var(--ink-soft);}
+
+  @media (max-width:720px){
+    .navlinks{display:none;}
+    .about{grid-template-columns:1fr; gap:32px;}
+    .work-row{grid-template-columns:1fr; gap:6px;}
+    .work-meta{text-align:left;}
+    .preview{display:none;}
+    footer{flex-direction:column; gap:10px; text-align:center;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+
+  :focus-visible{
+    outline:2px solid var(--slate);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="mark">Alex Rivera</div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Available for new projects — Autumn 2026</div>
+    <h1>I design products <em>people actually want to use.</em></h1>
+    <p class="hero-sub">Product designer working across fintech, health, and developer tools. Currently based in Mumbai, working with teams everywhere.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn">See selected work</a>
+      <a href="#contact" class="btn-ghost">Get in touch →</a>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="wrap">
+  <div class="section-head">
+    <div class="section-title">Selected work</div>
+    <div class="section-count">04 projects</div>
+  </div>
+
+  <div class="worklist" id="worklist">
+    <div class="work-row" data-img="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&q=80">
+      <div>
+        <div class="work-title">Northbeam — Expense reporting, rebuilt</div>
+        <div class="work-desc">Redesigned the core approval flow, cutting median time-to-submit from 6 minutes to 90 seconds.</div>
+      </div>
+      <div class="work-meta">Product Design<br><span class="work-year">2025</span></div>
+      <div></div>
+    </div>
+
+    <div class="work-row" data-img="https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=80">
+      <div>
+        <div class="work-title">Calder Health — Patient intake</div>
+        <div class="work-desc">Led design for a multi-step intake system used by 40+ clinics; reduced drop-off by 31%.</div>
+      </div>
+      <div class="work-meta">Design Lead<br><span class="work-year">2024</span></div>
+      <div></div>
+    </div>
+
+    <div class="work-row" data-img="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&q=80">
+      <div>
+        <div class="work-title">Loop — Developer API console</div>
+        <div class="work-desc">Designed the console and docs experience for a payments API used by 12,000+ developers.</div>
+      </div>
+      <div class="work-meta">Product Design<br><span class="work-year">2023</span></div>
+      <div></div>
+    </div>
+
+    <div class="work-row" data-img="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80">
+      <div>
+        <div class="work-title">Ferry — Design system, from zero</div>
+        <div class="work-desc">Built the foundational design system now shared across 6 product teams and 3 platforms.</div>
+      </div>
+      <div class="work-meta">Systems Design<br><span class="work-year">2022</span></div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="wrap about">
+  <div>
+    <div class="skills-label">About</div>
+    <p>I've spent the last seven years designing products for teams that move fast — mostly in fintech and healthcare, where the stakes for getting it right are a little higher than average.</p>
+    <p>I care most about the parts of a product people don't notice: the form that fills itself in correctly, the error that tells you exactly what to fix, the flow that gets shorter every time you touch it.</p>
+  </div>
+  <div>
+    <div class="skills-label">Tools &amp; focus</div>
+    <div class="skills">
+      <span class="skill">Product Strategy</span>
+      <span class="skill">Design Systems</span>
+      <span class="skill">Figma</span>
+      <span class="skill">Prototyping</span>
+      <span class="skill">User Research</span>
+      <span class="skill">Front-end (HTML/CSS)</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact wrap">
+  <h2>Have a project in mind? I'd like to hear about it.</h2>
+  <a href="mailto:hello@alexrivera.design" class="btn">hello@alexrivera.design</a>
+</section>
+
+<footer class="wrap">
+  <div>© 2026 Alex Rivera</div>
+  <div>
+    <a href="#" target="_blank">LinkedIn</a> &nbsp;·&nbsp;
+    <a href="#" target="_blank">Dribbble</a> &nbsp;·&nbsp;
+    <a href="#" target="_blank">Twitter</a>
+  </div>
+</footer>
+
+<div class="preview" id="preview"><img id="previewImg" src="" alt=""></div>
+
+<script>
+  const preview = document.getElementById('preview');
+  const previewImg = document.getElementById('previewImg');
+  const rows = document.querySelectorAll('.work-row');
+
+  rows.forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      previewImg.src = row.dataset.img;
+      preview.classList.add('active');
+    });
+    row.addEventListener('mousemove', (e) => {
+      preview.style.left = (e.clientX + 24) + 'px';
+      preview.style.top = (e.clientY - 100) + 'px';
+    });
+    row.addEventListener('mouseleave', () => {
+      preview.classList.remove('active');
+    });
+  });
+</script>
+
+</body>
+</html>
